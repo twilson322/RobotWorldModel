@@ -23,8 +23,8 @@ from .weights import load, pack
 SLUG = "robot-world-model"
 FILM = [1.0, 1.6, 0, 0, -0.1, 0.0, 0, 0, 0.5, 0.5]  # the table of the film strip
 PLAYERS = {
-    "dreamer": "Learned in dreams",
-    "direct": "Learned without dreams",
+    "dreamer": "Trained in the model",
+    "direct": "Trained on the table only",
     "wander": "Simple rule",
 }
 
@@ -59,8 +59,8 @@ def learning_chart(results):
         return np.interp(hours, [row["hours"] for row in curve], won).round(1).tolist()
 
     curves = [
-        ("Learns in dreams", results.dreamer, 1),
-        ("Learns without dreams", results.direct, 2),
+        ("Trained in the model", results.dreamer, 1),
+        ("Trained on the table only", results.direct, 2),
     ]
     return {
         "type": "line",
@@ -75,12 +75,12 @@ def learning_chart(results):
 
 
 def dreams_chart(dreams):
-    lines = [("In the dream", "dream", 1), ("If the puck stayed where it was", "still", 2)]
+    lines = [("Model prediction", "dream", 1), ("If the puck stayed where it was", "still", 2)]
     return {
         "type": "line",
         "x": dreams["seconds"],
-        "xLabel": "Seconds with closed eyes",
-        "yLabel": "Puck is off by, cm",
+        "xLabel": "Seconds without camera",
+        "yLabel": "Prediction error, cm",
         "series": [{"name": name, "y": dreams[key], "color": color} for name, key, color in lines],
     }
 
@@ -104,7 +104,7 @@ def surprises_chart(results):
         [c, *(percent(results.games[p, c]["success"]) for p in ("dreamer", "direct"))]
         for c in changes
     ]
-    return {"type": "table", "columns": ["Games won", "With dreams", "Without"], "rows": rows}
+    return {"type": "table", "columns": ["Games won", "With the model", "Without it"], "rows": rows}
 
 
 @torch.no_grad()
@@ -150,12 +150,12 @@ def numbers_for_text(results):
         "totalGames": f"{last['games']:,}",
         "puckError": f"{puck_error():.1f}",
         "learningVerdict": (
-            f"After {last['games']:,} games, the one that dreams wins {percent(dreamer)} of new "
-            f"games, and the other one wins {percent(direct)}."
+            f"After {last['games']:,} games, the robot trained in the model wins {percent(dreamer)} of "
+            f"new games. The one trained only on the table wins {percent(direct)}."
         ),
         "dreamVerdict": (
-            f"After one second, it is off by {results.miss(1.0):.0f} cm. The puck is 20 cm wide. "
-            f"These are {results.dreams['games']} games in which the puck was moved."
+            f"After one second the error is {results.miss(1.0):.0f} cm, and the puck is 20 cm wide. "
+            f"This is the average over {results.dreams['games']} games in which the puck moved."
         ),
         "surpriseVerdict": (
             f"“{best}” hardly matters ({percent(changed[best])}). "

@@ -41,7 +41,7 @@
  },
  {
   "player": "dreamer",
-  "change": "Evening light",
+  "change": "Low light",
   "games": 500,
   "success": 0.81,
   "seconds": 2.0,
@@ -97,7 +97,7 @@
  },
  {
   "player": "direct",
-  "change": "Evening light",
+  "change": "Low light",
   "games": 500,
   "success": 0.022,
   "seconds": 1.8,
@@ -153,7 +153,7 @@
  },
  {
   "player": "wander",
-  "change": "Evening light",
+  "change": "Low light",
   "games": 500,
   "success": 0.004,
   "seconds": 2.85,

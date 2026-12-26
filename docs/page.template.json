@@ -1,170 +1,170 @@
 {
- "summary": "A robot arm that learned to push a puck into a ring by practicing in its own dreams. It sees through one tiny camera and wins {dreamerWins}% of its games.",
- "coverAlt": "A robot arm above a table with a puck and a ring, watched by a small camera",
- "dek": "A robot learns by trying, and trying takes time. This one first learned to predict what happens on its table. Then it practiced on its own predictions.",
- "figures": [
-  {
-   "value": "{dreamerWins}%",
-   "label": "of {testGames} new games end with the puck in the ring"
-  },
-  {
-   "value": "{directWins}%",
-   "label": "is what a robot reaches that practices only on the table, with the same games and the same time"
-  },
-  {
-   "value": "{dreamedPerPlayed}",
-   "label": "predicted seconds of practice for each second that it played on the table"
-  },
-  {
-   "value": "{missOne} cm",
-   "label": "is how far off the predicted puck is after one second without the camera"
-  }
- ],
- "dreamIntro": "On the left is the table. On the right is what the robot predicts. Turn its camera off, and it goes on predicting without new pictures.",
- "duelIntro": "Push the puck into the ring and keep it there. The robot plays the same table and only sees {pixels} x {pixels} pixels.",
- "story": [
-  {
-   "heading": "The Problem",
-   "text": "Robots learn slowly. They need many tries, and each try takes time and can break something."
-  },
-  {
-   "heading": "The Idea",
-   "text": "Learn how the world behaves first. Then practice on predictions, which are fast to compute and break nothing."
-  },
-  {
-   "heading": "What It Sees",
-   "text": "Only a picture with {pixels} x {pixels} pixels, ten times a second. Nobody tells it where the puck is, how fast it slides, or that it bounces."
-  },
-  {
-   "heading": "Sixteen Dots",
-   "text": "A picture has {pictureNumbers} numbers. The robot learned to watch only {dots} dots, and it found out by itself that they belong on the puck, the ring and the arm."
-  },
-  {
-   "heading": "Dreams",
-   "text": "From its dots and a memory, it guesses where everything will be after the next command. It predicts {horizon} decisions ahead and makes the commands that end well more likely."
-  },
-  {
-   "heading": "Where It Comes From",
-   "text": "Learning in dreams follows Dreamer by Danijar Hafner and others, and the dots follow work by Tomas Jakab and others. I combined them so that one processor is enough."
-  }
- ],
- "section": [
-  "The robot learns to see first. After that it repeats the other steps until the time is up."
- ],
- "sectionLabels": [
-  [
-   "see",
-   "Learn {dots} dots from which every picture can be drawn again"
+  "summary": "A robot arm that taught itself to push a puck into a target by practicing in a simulation it learned from camera images. It wins {dreamerWins}% of its games.",
+  "coverAlt": "A robot arm above a table with a puck and a ring, watched by a small camera",
+  "dek": "Training a robot by trial and error is slow and can break things. This robot first learned a model that predicts what happens on its table. Then it did most of its practice inside that model, which is much faster.",
+  "figures": [
+    {
+      "value": "{dreamerWins}%",
+      "label": "of {testGames} new games won, which means the puck stays in the target ring"
+    },
+    {
+      "value": "{directWins}%",
+      "label": "won by a standard method that only practices on the table, with the same games and training time"
+    },
+    {
+      "value": "{dreamedPerPlayed}",
+      "label": "seconds of simulated practice for each second played on the table"
+    },
+    {
+      "value": "{missOne} cm",
+      "label": "average error in the predicted puck position after one second without camera images"
+    }
   ],
-  [
-   "play",
-   "Play {moreGames} games with what it knows so far"
+  "dreamIntro": "The left side shows the table. The right side shows what the robot's model predicts. Turn the camera off to see how long the prediction stays accurate without new images.",
+  "duelIntro": "Push the puck into the ring and keep it there. The robot plays on the same table and only sees a {pixels} x {pixels} pixel camera image.",
+  "story": [
+    {
+      "heading": "The Problem",
+      "text": "Robots that learn by trial and error need a very large number of tries. On hardware that takes a long time and causes wear and damage."
+    },
+    {
+      "heading": "The Idea",
+      "text": "Learn a model of the table first, called a world model. Then train the robot inside the model, where tries are fast and nothing breaks."
+    },
+    {
+      "heading": "The Input",
+      "text": "One {pixels} x {pixels} pixel image, ten times a second. It is never told where the puck is or how fast it moves. It has to learn that from the images."
+    },
+    {
+      "heading": "Sixteen Key Points",
+      "text": "Each image has {pictureNumbers} numbers. A neural network reduces it to {dots} key points. Without being told, it placed them on the puck, the ring and the arm."
+    },
+    {
+      "heading": "Prediction",
+      "text": "From the key points and a memory of what came before, the model predicts the next {horizon} steps for a set of commands. Training makes the commands that lead to a win more likely."
+    },
+    {
+      "heading": "Where It Comes From",
+      "text": "The training method is based on Dreamer by Danijar Hafner and others, and the key points are based on work by Tomas Jakab and others. I combined them so that the training runs on one processor."
+    }
   ],
-  [
-   "learn",
-   "Learn how the dots move after each command, and what is worth a reward"
+  "section": [
+    "The robot learns to read the images first. After that it repeats the other steps until the training time is up."
   ],
-  [
-   "dream",
-   "Imagine {horizon} decisions from {starts} moments at once"
+  "sectionLabels": [
+    [
+      "see",
+      "Learn {dots} key points that describe each image"
+    ],
+    [
+      "play",
+      "Play {moreGames} games on the table with the current controller"
+    ],
+    [
+      "learn",
+      "Learn how the key points move after each command, and which results earn a reward"
+    ],
+    [
+      "dream",
+      "Simulate {horizon} steps ahead from {starts} starting points at once"
+    ],
+    [
+      "improve",
+      "Score the simulated games, and make good commands more likely"
+    ]
   ],
-  [
-   "improve",
-   "Judge the dreams, and make good commands more likely"
-  ]
- ],
- "results": [
-  {
-   "short": "Learning",
-   "heading": "Dreams Save Games",
-   "text": [
-    "Both learners get the same games at the same moments and {hours} hours on the same processor. They are tested on {curveGames} games that never change.",
-    "{learningVerdict}"
-   ],
-   "chart": "@learning"
-  },
-  {
-   "short": "Dreams",
-   "heading": "How Long a Dream Holds",
-   "text": [
-    "The robot sees one second and then closes its eyes. The graph shows how far the dreamed puck is from the true one.",
-    "{dreamVerdict}"
-   ],
-   "chart": "@dreams"
-  },
-  {
-   "short": "Players",
-   "heading": "Who Wins",
-   "text": [
-    "All of them play the same {testGames} new games of 8 seconds. A game is won if the puck is in the ring for the whole last second.",
-    "The simple rule knows where everything is and runs straight at the puck. Hitting it is easy, but stopping it in the ring is not."
-   ],
-   "chart": "@players"
-  },
-  {
-   "short": "Surprises",
-   "heading": "When the Table Changes",
-   "text": [
-    "I changed the table after training. The robot did not know about it.",
-    "{surpriseVerdict}"
-   ],
-   "chart": "@surprises"
-  }
- ],
- "log": [
-  {
-   "title": "It Did Not See the Puck",
-   "symptom": "After hours, the first version knew its own arm well and drew no puck.",
-   "cause": "The puck fills 1% of a picture. A picture without it is almost right, so the network did not care.",
-   "fix": "Pixels that do not look like the table count ten times as much."
-  },
-  {
-   "title": "Practice for the Wrong Goal",
-   "symptom": "The robot practiced a lot and did not get better.",
-   "cause": "I compared its guessed rewards with the true ones, and they had nothing in common. Its blurry pictures did not say where the puck was.",
-   "fix": "It now watches dots instead of whole pictures. They know the place of the puck within {puckError} cm, and learning is more than ten times faster."
-  },
-  {
-   "title": "Pinball",
-   "symptom": "The dream was wrong as soon as the arm hit the puck.",
-   "cause": "The arm could hit the puck at 7 m/s. It bounced off the walls again and again, and nobody can predict that.",
-   "fix": "The arm is slower now, and the table has more friction, like most things that robots push."
-  },
-  {
-   "title": "Learning From Wrong Dreams",
-   "symptom": "The robot gave nearly the same reward to every place.",
-   "cause": "It learned rewards from dreams that had already gone wrong, so the picture and the reward did not belong together.",
-   "fix": "It learns rewards only from what it has seen."
-  },
-  {
-   "title": "Lost in the Dark",
-   "symptom": "With 40% less light, the robot won none of its games.",
-   "cause": "It had only seen one brightness, and its dots left the puck.",
-   "fix": "The eye now sets its own exposure. Most of a picture is table, so the table tells how bright the light is."
-  }
- ],
- "testIntro": "{testCount} automated checks run in about {testSeconds} s. These are the main ones.",
- "tests": [
-  "The puck never leaves the table and never ends inside of the paddle.",
-  "A free puck slows down exactly as the equation says.",
-  "The player in C++ does the same as the Python code, for the table, the eye and the mind.",
-  "The eye finds the same dots in bright, dim and evening light.",
-  "Practice changes the player and never the world model.",
-  "Damaged files are refused."
- ],
- "notes": [
-  {
-   "heading": "Where the Numbers Come From",
-   "text": "A script reads every number on this page from saved results. Everything was trained on two processor cores, without a graphics card."
-  },
-  {
-   "heading": "What Is Left Out",
-   "text": "The table is a simulation of mine, seen from above, and the camera has no perspective. I trained each learner once, so another start could end a bit differently."
-  },
-  {
-   "heading": "Credits",
-   "text": "DreamerV3 by Hafner and others (2023), dots by Jakab and others (2018), and DrQ-v2 by Yarats and others (2021) for the learner without dreams."
-  }
- ],
- "run": "# From the repository folder, with CMake\npip install -r requirements.txt\ncmake -B build && cmake --build build\npython3 -m pytest tests\n\n# Train both learners and compare them\npython3 -m world.train 2\npython3 -m world.direct\npython3 -m study.games\npython3 -m study.dreams"
+  "results": [
+    {
+      "short": "Learning",
+      "heading": "Practice in the Model Pays Off",
+      "text": [
+        "Both methods get the same number of games and {hours} hours on the same processor. They are tested on the same {curveGames} games each time.",
+        "{learningVerdict}"
+      ],
+      "chart": "@learning"
+    },
+    {
+      "short": "Prediction",
+      "heading": "How Long the Prediction Stays Accurate",
+      "text": [
+        "The robot sees one second of the game, and then the camera is turned off. The graph shows how far the predicted puck is from its true position.",
+        "{dreamVerdict}"
+      ],
+      "chart": "@dreams"
+    },
+    {
+      "short": "Players",
+      "heading": "Who Wins",
+      "text": [
+        "All players get the same {testGames} new games of 8 seconds. A game is won if the puck stays in the ring for the whole last second.",
+        "The simple rule is given the exact positions and drives straight at the puck. It hits the puck but cannot stop it in the ring."
+      ],
+      "chart": "@players"
+    },
+    {
+      "short": "Changes",
+      "heading": "When the Table Changes",
+      "text": [
+        "I changed the table after training, without retraining the robot.",
+        "{surpriseVerdict}"
+      ],
+      "chart": "@surprises"
+    }
+  ],
+  "log": [
+    {
+      "title": "The Model Ignored the Puck",
+      "symptom": "After hours of training, the first version predicted the arm well but left out the puck.",
+      "cause": "The puck covers 1% of the image. Leaving it out hardly changed the error, so the network did not learn it.",
+      "fix": "Pixels that differ from the empty table now count ten times as much."
+    },
+    {
+      "title": "The Reward Was Wrong",
+      "symptom": "The robot kept training and did not get better.",
+      "cause": "The rewards that the model predicted did not match the true ones. Its predicted images were too blurry to show where the puck was.",
+      "fix": "The model now uses key points instead of whole images. They locate the puck within {puckError} cm, and training is more than ten times faster."
+    },
+    {
+      "title": "Pinball",
+      "symptom": "The prediction failed as soon as the arm hit the puck.",
+      "cause": "The arm could hit the puck at 7 m/s. It then bounced off the walls many times, which nobody can predict.",
+      "fix": "The arm is slower now, and the table has more friction, like most things that robots push."
+    },
+    {
+      "title": "Learning From Bad Predictions",
+      "symptom": "The model gave almost the same reward to every position.",
+      "cause": "It learned rewards from predictions that had already gone wrong, so the image and the reward did not match.",
+      "fix": "It now learns rewards only from games it played on the table."
+    },
+    {
+      "title": "Failed in Low Light",
+      "symptom": "With 40% less light, the robot won none of its games.",
+      "cause": "It had only trained at one brightness, and the key points lost the puck.",
+      "fix": "The program now corrects the exposure of each image. Most of the image is table, so the table shows how bright the light is."
+    }
+  ],
+  "testIntro": "{testCount} automated checks run in about {testSeconds} s. These are the main ones.",
+  "tests": [
+    "The puck never leaves the table and never ends inside of the paddle.",
+    "A free puck slows down exactly as the equation says.",
+    "The C++ version gives the same results as the Python code for the table, the image network and the controller.",
+    "The network finds the same key points in bright, dim and evening light.",
+    "Training the controller never changes the model.",
+    "Damaged files are refused."
+  ],
+  "notes": [
+    {
+      "heading": "Where the Numbers Come From",
+      "text": "A script reads every number on this page from saved results. Everything was trained on two processor cores, without a graphics card."
+    },
+    {
+      "heading": "What Is Left Out",
+      "text": "The table is a simulation that I wrote, seen from straight above. I trained each method once, so another run could end a bit differently."
+    },
+    {
+      "heading": "Credits",
+      "text": "DreamerV3 by Hafner and others (2023), key points by Jakab and others (2018), and DrQ-v2 by Yarats and others (2021) for the standard method."
+    }
+  ],
+  "run": "# From the repository folder, with CMake\npip install -r requirements.txt\ncmake -B build && cmake --build build\npython3 -m pytest tests\n\n# Train both learners and compare them\npython3 -m world.train 2\npython3 -m world.direct\npython3 -m study.games\npython3 -m study.dreams"
 }

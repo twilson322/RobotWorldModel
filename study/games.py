@@ -36,7 +36,7 @@ CHANGES = {
     "Sticky table": {"FRICTION": 1.2, "DRAG": 2.4},
     "Slow motors": {"MOTOR_LAG": 0.16},
     "Darker camera": {"camera": dark},
-    "Evening light": {"camera": evening},
+    "Low light": {"camera": evening},
     "Noisy camera": {"camera": noisy},
 }
 
