@@ -1,0 +1,170 @@
+[
+ {
+  "player": "dreamer",
+  "change": "As in training",
+  "games": 500,
+  "success": 0.806,
+  "seconds": 1.9000000000000001,
+  "reward": 0.6548706293106079
+ },
+ {
+  "player": "dreamer",
+  "change": "Slippery table",
+  "games": 500,
+  "success": 0.108,
+  "seconds": 3.1,
+  "reward": 0.2735287547111511
+ },
+ {
+  "player": "dreamer",
+  "change": "Sticky table",
+  "games": 500,
+  "success": 0.802,
+  "seconds": 2.2,
+  "reward": 0.6294410228729248
+ },
+ {
+  "player": "dreamer",
+  "change": "Slow motors",
+  "games": 500,
+  "success": 0.764,
+  "seconds": 2.75,
+  "reward": 0.5802918672561646
+ },
+ {
+  "player": "dreamer",
+  "change": "Darker camera",
+  "games": 500,
+  "success": 0.812,
+  "seconds": 2.0,
+  "reward": 0.6580770015716553
+ },
+ {
+  "player": "dreamer",
+  "change": "Evening light",
+  "games": 500,
+  "success": 0.81,
+  "seconds": 2.0,
+  "reward": 0.6564686298370361
+ },
+ {
+  "player": "dreamer",
+  "change": "Noisy camera",
+  "games": 500,
+  "success": 0.76,
+  "seconds": 2.0,
+  "reward": 0.629779577255249
+ },
+ {
+  "player": "direct",
+  "change": "As in training",
+  "games": 500,
+  "success": 0.028,
+  "seconds": 1.9500000000000002,
+  "reward": 0.14206208288669586
+ },
+ {
+  "player": "direct",
+  "change": "Slippery table",
+  "games": 500,
+  "success": 0.014,
+  "seconds": 2.5,
+  "reward": 0.1289188414812088
+ },
+ {
+  "player": "direct",
+  "change": "Sticky table",
+  "games": 500,
+  "success": 0.042,
+  "seconds": 1.8,
+  "reward": 0.14859169721603394
+ },
+ {
+  "player": "direct",
+  "change": "Slow motors",
+  "games": 500,
+  "success": 0.052,
+  "seconds": 1.55,
+  "reward": 0.15375763177871704
+ },
+ {
+  "player": "direct",
+  "change": "Darker camera",
+  "games": 500,
+  "success": 0.032,
+  "seconds": 1.9000000000000001,
+  "reward": 0.14635798335075378
+ },
+ {
+  "player": "direct",
+  "change": "Evening light",
+  "games": 500,
+  "success": 0.022,
+  "seconds": 1.8,
+  "reward": 0.14043442904949188
+ },
+ {
+  "player": "direct",
+  "change": "Noisy camera",
+  "games": 500,
+  "success": 0.044,
+  "seconds": 2.2,
+  "reward": 0.15006808936595917
+ },
+ {
+  "player": "wander",
+  "change": "As in training",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 2.85,
+  "reward": 0.09486748278141022
+ },
+ {
+  "player": "wander",
+  "change": "Slippery table",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 4.1000000000000005,
+  "reward": 0.09736521542072296
+ },
+ {
+  "player": "wander",
+  "change": "Sticky table",
+  "games": 500,
+  "success": 0.02,
+  "seconds": 1.9000000000000001,
+  "reward": 0.10913343727588654
+ },
+ {
+  "player": "wander",
+  "change": "Slow motors",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 1.9000000000000001,
+  "reward": 0.10040683299303055
+ },
+ {
+  "player": "wander",
+  "change": "Darker camera",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 2.85,
+  "reward": 0.09486748278141022
+ },
+ {
+  "player": "wander",
+  "change": "Evening light",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 2.85,
+  "reward": 0.09486748278141022
+ },
+ {
+  "player": "wander",
+  "change": "Noisy camera",
+  "games": 500,
+  "success": 0.004,
+  "seconds": 2.85,
+  "reward": 0.09486748278141022
+ }
+]
