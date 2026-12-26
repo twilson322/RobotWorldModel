@@ -1,7 +1,7 @@
 {
  "summary": "A robot arm that learned to push a puck into a ring by practicing in its own dreams. It sees through one tiny camera and wins {dreamerWins}% of its games.",
  "coverAlt": "A robot arm above a table with a puck and a ring, watched by a small camera",
- "dek": "A robot learns by trying, and trying takes time. This one first learned how its table behaves, and then practiced in its imagination.",
+ "dek": "A robot learns by trying, and trying takes time. This one first learned to predict what happens on its table. Then it practiced on its own predictions.",
  "figures": [
   {
    "value": "{dreamerWins}%",
@@ -9,18 +9,18 @@
   },
   {
    "value": "{directWins}%",
-   "label": "is what a learner without dreams reaches with the same games and the same time"
+   "label": "is what a robot reaches that practices only on the table, with the same games and the same time"
   },
   {
    "value": "{dreamedPerPlayed}",
-   "label": "imagined seconds for each second that it played on the table"
+   "label": "predicted seconds of practice for each second that it played on the table"
   },
   {
    "value": "{missOne} cm",
-   "label": "is how far the puck in the dream is off after one second with closed eyes"
+   "label": "is how far off the predicted puck is after one second without the camera"
   }
  ],
- "dreamIntro": "On the left is the table. On the right is what the robot has in mind. Close its eyes, and it goes on dreaming.",
+ "dreamIntro": "On the left is the table. On the right is what the robot predicts. Turn its camera off, and it goes on predicting without new pictures.",
  "duelIntro": "Push the puck into the ring and keep it there. The robot plays the same table and only sees {pixels} x {pixels} pixels.",
  "story": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "heading": "The Idea",
-   "text": "Learn how the world behaves first. Then practice inside of that knowledge, where time is cheap and nothing breaks."
+   "text": "Learn how the world behaves first. Then practice on predictions, which are fast to compute and break nothing."
   },
   {
    "heading": "What It Sees",
@@ -41,7 +41,7 @@
   },
   {
    "heading": "Dreams",
-   "text": "From its dots and a memory, it guesses where everything will be after the next command. It imagines {horizon} decisions ahead and changes its habits toward the dreams that end well."
+   "text": "From its dots and a memory, it guesses where everything will be after the next command. It predicts {horizon} decisions ahead and makes the commands that end well more likely."
   },
   {
    "heading": "Where It Comes From",
