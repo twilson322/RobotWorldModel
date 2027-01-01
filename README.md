@@ -20,6 +20,15 @@ Project page, where you can steer the dream or play against the robot: https://w
 
 The first design was a categorical RSSM that reconstructed whole pictures. On this hardware it stayed too blurry to place the puck, and its reward predictions did not correlate with the reward.
 
+## The Machine
+
+The folder `machine/` holds everything for an arm of half the size that plays on a table of 1 x 1 m. Its CAD, boards and firmware are on the project page.
+
+- `table.py`: the same game without air below the puck, with a taller arm, a camera that is aimed badly, and changing friction and light. Each command takes effect one decision later.
+- `train.py`: teaches the finished player this table. After 2.3 hours it wins 77% of 1,500 new games.
+- `view.py`, `camera.py`, `board.py`, `game.py`, `play.py`, `set_up.py`: the program of the small computer. It finds the table in a photo, redraws it the way the networks know it, and sends joint speeds to the board.
+- `test_player.py`: plays with drawn photos that have shadows, noise and uneven light. The player wins 18 of 24 games.
+
 ## Limits
 
 - The world is a small 2D simulation, seen from straight above.
@@ -38,4 +47,6 @@ python3 -m world.train 2
 python3 -m world.direct
 python3 -m study.games
 python3 -m study.dreams
+python3 -m machine.train 2.3
+python3 -m machine.test_player
 ```

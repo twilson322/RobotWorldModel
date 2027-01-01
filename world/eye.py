@@ -85,14 +85,16 @@ def redraw_loss(eye, painter, images):
     return (misses * importance(images)).mean((-2, -1)).mean()
 
 
-def learn_to_see(dice, pictures, minutes):
-    """Trains an eye and a painter on pictures of any games: count, rows, columns, colors."""
-    eye, painter = (part.to(memory_format=FAST) for part in (Eye(), Painter()))
-    learner = torch.optim.Adam([*eye.parameters(), *painter.parameters()], 2e-3)
+def learn_to_see(dice, pictures, minutes, parts=None, rate=2e-3):
+    """Trains an eye and a painter on pictures of any games: count, rows, columns, colors. They can
+    start from an earlier pair."""
+    parts = parts or (Eye(), Painter())
+    eye, painter = (part.to(memory_format=FAST).requires_grad_() for part in parts)
+    learner = torch.optim.Adam([*eye.parameters(), *painter.parameters()], rate)
     begin, step = time.time(), 0
     while (progress := (time.time() - begin) / (60 * minutes)) < 1:
         for group in learner.param_groups:
-            group["lr"] = 2e-3 * (0.02 + 0.98 * (1 - progress))
+            group["lr"] = rate * (0.02 + 0.98 * (1 - progress))
         images = torch.from_numpy(pictures[np.sort(dice.integers(0, len(pictures), BATCH))])
         images = images.permute(0, 3, 1, 2).float()
         with torch.autocast("cpu", torch.bfloat16):
